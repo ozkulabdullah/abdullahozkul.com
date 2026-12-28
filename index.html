@@ -192,7 +192,8 @@
     html[lang="en"] .pano-liste .aciklama { display: none !important; }
     .games { padding: .8rem; }
   }
-  @media (max-width: 380px) { .nav .mark { font-size: .95rem; } .nav-cagri b { display: none; } }
+  @media (max-width: 430px) { .nav .mark, .nav ul a.nav-cagri { font-size: .9rem; } .nav-cagri b { display: none; } }
+  @media (max-width: 370px) { .nav .mark { display: none; } .nav ul { margin-right: auto; } }
 
   /* ---------- Oyun bileşenleri ---------- */
   .tabs { display: inline-flex; gap: 4px; padding: 4px; background: rgba(255,255,255,.07); border-radius: 8px; }
@@ -359,7 +360,7 @@
   <div class="wrap bar">
     <a class="mark" href="#top">Abdullah Özkul</a>
     <ul>
-      <li class="li-cagri"><a class="nav-cagri" href="takip/"><span lang="tr">Açık çağrılar</span><span lang="en">Open calls</span><b id="nav-sayi" hidden></b></a></li>
+      <li class="li-cagri"><a class="nav-cagri" href="takip/"><span lang="tr">Hibe ve destekler</span><span lang="en">Grants and support</span><b id="nav-sayi" hidden></b></a></li>
       <li><a href="#hakkimda"><span lang="tr">Hakkımda</span><span lang="en">About</span></a></li>
       <li><a href="#alanlar"><span lang="tr">Çalışma alanları</span><span lang="en">Work</span></a></li>
       <li id="nav-contact"><a href="#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a></li>
@@ -381,22 +382,22 @@
       <p class="lede" lang="tr">Girişimlerin fikirden pazara giden yolunu hızlandırıyorum. Tekrarlayan işleri görür, otomatikleştiririm.</p>
       <p class="lede" lang="en">I help ventures move faster from idea to market. I spot repetitive work and automate it.</p>
       <div class="cta">
-        <a class="btn btn-ana" href="takip/"><span lang="tr">Tüm çağrıları gör</span><span lang="en">See all calls</span></a>
+        <a class="btn btn-ana" href="takip/"><span lang="tr">Tüm destekleri gör</span><span lang="en">See all grants</span></a>
         <a class="btn btn-ikinci" href="#hakkimda"><span lang="tr">Hakkımda</span><span lang="en">About me</span></a>
       </div>
     </div>
 
     <section class="pano" id="cagrilar" aria-labelledby="h-takip">
       <div class="pano-ust">
-        <h2 id="h-takip"><span lang="tr">Açık çağrılar</span><span lang="en">Open calls</span></h2>
+        <h2 id="h-takip"><span lang="tr">Başvurusu açık destekler</span><span lang="en">Open for application</span></h2>
         <p id="pano-damga"></p>
       </div>
       <div class="eksen" id="eksen" aria-hidden="true"></div>
-      <p class="pano-durum" id="pano-durum" role="status"><span lang="tr">Çağrılar yükleniyor…</span><span lang="en">Loading calls…</span></p>
+      <p class="pano-durum" id="pano-durum" role="status"><span lang="tr">Destekler yükleniyor…</span><span lang="en">Loading grants…</span></p>
       <ol class="pano-liste" id="pano-liste"></ol>
       <p class="pano-detay" id="pano-detay" hidden></p>
       <div class="pano-alt">
-        <a href="takip/"><span lang="tr">Tüm çağrılar ve teknopark gündemi</span><span lang="en">All calls and technopark news</span></a>
+        <a href="takip/"><span lang="tr">Tüm destekler ve teknopark haberleri</span><span lang="en">All grants and technopark news</span></a>
         <span lang="tr">Başvurmadan önce resmî sayfadan kontrol edin.</span><span lang="en">Check the official page before applying.</span>
       </div>
     </section>
@@ -778,9 +779,9 @@ const Pano = (function () {
     eksen.hidden = !goster.length; $("#pano-detay").hidden = !goster.length; durum.hidden = !!goster.length;
     $("#nav-sayi").hidden = !acik.length; $("#nav-sayi").textContent = acik.length;
     if (!goster.length) {
-      durum.textContent = veri ? T("Şu anda listede açık çağrı yok.", "No open calls listed right now.")
-        : hata ? T("Liste şu anda yüklenemedi. Aşağıdaki bağlantıdan çağrılar sayfasını açın.", "The list could not be loaded. Open the calls page with the link below.")
-        : T("Çağrılar yükleniyor…", "Loading calls…");
+      durum.textContent = veri ? T("Şu anda başvurusu açık destek yok.", "Nothing is open for application right now.")
+        : hata ? T("Liste şu anda yüklenemedi. Aşağıdaki bağlantıdan destekler sayfasını açın.", "The list could not be loaded. Open the grants page with the link below.")
+        : T("Destekler yükleniyor…", "Loading grants…");
     }
     const m = /^(\d{4}-\d\d-\d\d) (\d\d):(\d\d)$/.exec((veri && veri.guncelleme) || "");
     $("#pano-damga").textContent = m ? T("Güncellendi: ", "Updated: ") + yaz(Date.parse(m[1] + "T12:00:00Z"), { day: "numeric", month: "long" }) + T(" " + m[2] + "." + m[3], " " + m[2] + ":" + m[3]) : "";

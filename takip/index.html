@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Açık çağrılar ve teknopark gündemi | Abdullah Özkul</title>
+<title>Hibe, destek ve teknopark haberleri | Abdullah Özkul</title>
 <meta name="description" content="Girişimler ve teknoloji şirketleri için açık destek çağrıları, son başvuru tarihleri ve Türkiye'deki teknoparklardan duyurular.">
 <meta name="author" content="Abdullah Özkul">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="Açık çağrılar ve teknopark gündemi">
+<meta property="og:title" content="Hibe, destek ve teknopark haberleri">
 <meta property="og:description" content="Açık destek çağrıları, son tarihler ve teknoparklardan duyurular.">
 <meta property="og:url" content="https://abdullahozkul.com/takip/">
 <meta property="og:image" content="https://abdullahozkul.com/og.jpg">
@@ -102,7 +102,7 @@
         <button type="button" data-dil="en" aria-pressed="false">EN</button>
       </div>
     </div>
-    <h1><span lang="tr">Açık çağrılar ve teknopark gündemi</span><span lang="en">Open calls and technopark news</span></h1>
+    <h1><span lang="tr">Hibe, destek ve teknopark haberleri</span><span lang="en">Grants, support and technopark news</span></h1>
     <p class="giris" lang="tr">Girişimlerin ve teknoloji şirketlerinin başvurabileceği destekler, son tarihleri ve Türkiye'deki teknoparklardan duyurular.</p>
     <p class="giris" lang="en">Funding that startups and tech companies can apply for, with deadlines, plus announcements from technoparks across Türkiye. Listings are in Turkish.</p>
     <p class="damga" id="damga" hidden></p>
@@ -159,7 +159,7 @@ function ciz() {
     m.append(el("div", "alt", c.kurum + ", " + iki("son tarih ", "deadline ") + tarihYaz(c.son, true)));
     a.append(g, m); li.append(a); ul.append(li);
   });
-  durum("#d-c", acik.length ? null : iki("Şu anda listede açık çağrı yok.", "No open calls listed right now."));
+  durum("#d-c", acik.length ? null : iki("Şu anda başvurusu açık destek yok.", "Nothing is open for application right now."));
 
   const sec = $("#sec"), secili = sec.value, adlar = [...new Set(veri.haberler.map(h => h.ad))].sort((a, b) => a.localeCompare(b, "tr"));
   sec.replaceChildren(new Option(iki("Tümü", "All"), ""), ...adlar.map(a => new Option(a, a)));
