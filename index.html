@@ -163,11 +163,26 @@
 
   /* ---------- Oyunlar (ikinci planda, kapalı başlar) ---------- */
   .oyun-alani { border-top: 1px solid var(--line); }
-  .oyun-alani summary { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; padding-block: 1.6rem; cursor: pointer; list-style: none; color: var(--muted); font-size: .97rem; }
+  .oyun-ust { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem 3rem; padding-block: clamp(3rem, 6vw, 4.5rem); }
+  .oyun-bas h2 { margin: 0; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+  .oyun-bas p { margin: .4rem 0 0; color: var(--muted); }
+  .oyun-kartlar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem; align-items: start; }
+  .oyun-kartlar button { font: inherit; color: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; display: block; border-radius: 12px; }
+  .oyun-kartlar img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-bottom: .8rem; transition: filter .15s; }
+  .oyun-kartlar button:hover img { filter: brightness(1.06) saturate(1.08); }
+  .oyun-kartlar button:hover b { text-decoration: underline; text-underline-offset: .2em; }
+  .oyun-kartlar b { display: block; font-weight: 600; font-size: 1.08rem; line-height: 1.4; }
+  .oyun-kartlar button > span { display: block; color: var(--muted); line-height: 1.45; font-size: .98rem; }
+  .oyun-alani .wrap { position: relative; }
+  .oyun-alani:has(details[open]) .oyun-kartlar { display: none; }
+  .oyun-alani:has(details[open]) .oyun-ust { padding-block: 2.5rem 1.4rem; grid-template-columns: 1fr; padding-right: 9rem; }
+  .oyun-alani details:not([open]) summary { display: none; }
+  .oyun-alani summary { position: absolute; right: 0; top: 2.6rem; cursor: pointer; list-style: none; }
   .oyun-alani summary::-webkit-details-marker { display: none; }
-  .oyun-alani summary h2 { margin: 0; font-size: 1rem; font-weight: 600; color: var(--ink); }
-  .oyun-alani summary em { margin-left: auto; font-style: normal; font-weight: 600; font-size: .9rem; padding: .4rem .85rem; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
+  .oyun-alani summary em { font-style: normal; font-weight: 600; font-size: .9rem; padding: .4rem .85rem; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
   .oyun-alani summary:hover em { border-color: var(--ink); }
+  @media (max-width: 860px) { .oyun-ust { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .oyun-kartlar { gap: .9rem; } .oyun-kartlar b { font-size: 1rem; } .oyun-kartlar button > span { font-size: .88rem; } }
   .oyun-alani details[open] summary .ac, .oyun-alani details:not([open]) summary .kapat { display: none; }
   .games { background: var(--navy); color: #fff; border-radius: 14px; padding: 1.5rem; margin-bottom: 2rem; }
   .games .tabs { margin-bottom: 1.25rem; }
@@ -443,11 +458,27 @@
 
   <section class="oyun-alani" id="oyunlar" aria-labelledby="h-games">
     <div class="wrap">
+      <div class="oyun-ust">
+      <div class="oyun-bas">
+        <h2 id="h-games"><span lang="tr">Oyunlar</span><span lang="en">Games</span></h2>
+        <p lang="tr">Kısa bir mola için hazırladığım iki oyun.</p><p lang="en">Two games I made for a short break.</p>
+      </div>
+      <div class="oyun-kartlar">
+        <button type="button" data-oyun="tab-drone">
+          <img src="gorsel/oyun-drone.webp" width="960" height="540" loading="lazy" alt="">
+          <b><span lang="tr">Drone Rotası</span><span lang="en">Drone Route</span></b>
+          <span lang="tr">İstanbul siluetinde drone uçur, surların arasından geç, bataryaları topla.</span><span lang="en">Fly a drone over the Istanbul skyline, slip between the walls and collect batteries.</span>
+        </button>
+        <button type="button" data-oyun="tab-2048">
+          <img src="gorsel/oyun-2048.webp" width="960" height="540" loading="lazy" alt="">
+          <b><span lang="tr">Girişim 2048</span><span lang="en">Startup 2048</span></b>
+          <span lang="tr">Aynı kareleri birleştir, girişimini fikirden halka arza taşı.</span><span lang="en">Merge matching tiles and take your startup from idea to IPO.</span>
+        </button>
+      </div>
+      </div>
       <details id="oyun-kutu">
         <summary>
-          <h2 id="h-games"><span lang="tr">Oyunlar</span><span lang="en">Games</span></h2>
-          <span lang="tr">Kısa bir mola için Drone Rotası ve Girişim 2048</span><span lang="en">Drone Route and Startup 2048 for a short break</span>
-          <em><span class="ac"><span lang="tr">Aç</span><span lang="en">Open</span></span><span class="kapat"><span lang="tr">Kapat</span><span lang="en">Close</span></span></em>
+          <em><span class="ac"><span lang="tr">Oyunları aç</span><span lang="en">Open games</span></span><span class="kapat"><span lang="tr">Oyunu kapat</span><span lang="en">Close game</span></span></em>
         </summary>
         <div class="games">
           <div class="tabs" role="tablist" aria-label="Oyunlar">
@@ -1645,6 +1676,10 @@ const G2048 = (function () {
 /* ================= Oyun alanı: kapalı başlar ================= */
 const oyunKutu = $("#oyun-kutu");
 oyunKutu.addEventListener("toggle", () => { if (!oyunKutu.open) Drone.pause(); });
+document.querySelectorAll("[data-oyun]").forEach(b => b.addEventListener("click", () => {
+  oyunKutu.open = true; $("#" + b.dataset.oyun).click(); $("#" + b.dataset.oyun).focus({ preventScroll: true });
+  $("#oyunlar").scrollIntoView({ block: "start" });
+}));
 const oyunAdresi = () => { if (location.hash === "#oyunlar") oyunKutu.open = true; };
 addEventListener("hashchange", oyunAdresi); oyunAdresi();
 
