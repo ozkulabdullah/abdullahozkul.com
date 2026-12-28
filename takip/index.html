@@ -50,7 +50,9 @@
   .dil button { font: 600 .85rem var(--body); color: #E7EAFF; background: none; border: 0; border-radius: 999px; min-height: 2.2rem; padding: 0 .85rem; cursor: pointer; }
   .dil button[aria-pressed="true"] { background: var(--sun); color: var(--ink); }
   h1 { font-family: var(--display); font-weight: 760; font-size: clamp(2.3rem, 6.5vw, 4.2rem); line-height: 1.02; letter-spacing: -0.035em; margin: clamp(2rem, 6vw, 4rem) 0 1rem; max-width: 14em; text-wrap: balance; }
-  .giris { margin: 0; max-width: 36rem; color: #E7EAFF; font-size: 1.12rem; padding-bottom: clamp(2.2rem, 5vw, 3.5rem); }
+  .giris { margin: 0; max-width: 36rem; color: #E7EAFF; font-size: 1.12rem; }
+  .damga { margin: 1.1rem 0 0; color: var(--mist); font-size: .95rem; font-variant-numeric: tabular-nums; }
+  header .wrap { padding-bottom: clamp(2.2rem, 5vw, 3.5rem); }
 
   section { padding-block: clamp(2.5rem, 6vw, 4.5rem) 0; }
   .ust { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.4rem; }
@@ -105,6 +107,7 @@
     <h1><span lang="tr">Açık çağrılar ve teknopark gündemi</span><span lang="en">Open calls and technopark news</span></h1>
     <p class="giris" lang="tr">Girişimlerin ve teknoloji şirketlerinin başvurabileceği destekler, son tarihleri ve Türkiye'deki teknoparklardan duyurular.</p>
     <p class="giris" lang="en">Funding that startups and tech companies can apply for, with deadlines, plus announcements from technoparks across Türkiye. Listings are in Turkish.</p>
+    <p class="damga" id="damga" hidden></p>
   </div>
 </header>
 <main class="wrap">
@@ -144,6 +147,7 @@ function icerik(e) { e.lang = "tr"; e.classList.add("icerik"); return e; }
 
 function ciz() {
   if (!veri) return;
+  damgaYaz();
   const acik = veri.cagrilar.map(c => ({ ...c, kalan: gunFarki(c.son) })).filter(c => c.kalan >= 0);
   const ul = $("#cagrilar"); ul.replaceChildren(); ul.hidden = !acik.length;
   acik.forEach(c => {
@@ -170,6 +174,11 @@ function ciz() {
   });
   $("#fazla").hidden = liste.length <= adet;
   durum("#d-h", liste.length ? null : iki("Son 60 günde duyuru bulunamadı.", "No announcements in the last 60 days."));
+}
+function damgaYaz() {
+  const m = /^(\d{4}-\d\d-\d\d) (\d\d):(\d\d)$/.exec(veri.guncelleme || ""), e = $("#damga");
+  e.hidden = !m;
+  if (m) e.textContent = iki("Son güncelleme: ", "Last updated: ") + tarihYaz(m[1], true) + iki(", saat " + m[2] + "." + m[3], ", " + m[2] + ":" + m[3] + " (Istanbul)");
 }
 function durum(s, metin) { const e = $(s); e.hidden = metin === null; if (metin) e.textContent = metin; }
 function dilSec(d) {
