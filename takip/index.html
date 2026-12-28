@@ -126,7 +126,6 @@
 <footer class="wrap">
   <p lang="tr">Bu sayfa kişisel bir derlemedir, hiçbir kurumun resmî yayını değildir. Başvurmadan önce tarih ve şartları bağlantıdaki resmî sayfadan kontrol edin.</p>
   <p lang="en">This is a personal compilation, not an official publication of any institution. Check dates and conditions on the linked official page before applying.</p>
-  <p><span id="gunc"></span></p>
   <a href="/"><span lang="tr">Ana sayfa</span><span lang="en">Home</span></a>
 </footer>
 <script>
@@ -171,7 +170,6 @@ function ciz() {
   });
   $("#fazla").hidden = liste.length <= adet;
   durum("#d-h", liste.length ? null : iki("Son 60 günde duyuru bulunamadı.", "No announcements in the last 60 days."));
-  $("#gunc").textContent = iki("Son güncelleme: ", "Last updated: ") + tarihYaz(veri.guncelleme, true);
 }
 function durum(s, metin) { const e = $(s); e.hidden = metin === null; if (metin) e.textContent = metin; }
 function dilSec(d) {
