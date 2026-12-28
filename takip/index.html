@@ -68,6 +68,7 @@
   .alt { color: var(--muted); font-size: .95rem; }
 
   select { font: 500 1rem var(--body); color: var(--ink); background: #fff; border: 1px solid #A9B1CC; border-radius: 12px; min-height: 2.75rem; padding: 0 .8rem; max-width: 100%; }
+  .filtre { display: flex; flex-wrap: wrap; gap: .75rem; }
   label.sec { display: grid; gap: .3rem; font-size: .92rem; color: var(--muted); }
   .haber li { border-top: 1px solid var(--line); }
   .haber li:last-child { border-bottom: 1px solid var(--line); }
@@ -76,6 +77,7 @@
   .haber .b { font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
   .haber time, .haber .k { color: var(--muted); font-size: .94rem; }
   .haber .k { text-align: right; }
+  .haber .t0 { text-align: left; }
   .btn { font: 600 1rem var(--body); margin-top: 1.4rem; min-height: 2.75rem; padding: 0 1.3rem; border-radius: 8px; border: 0; background: var(--cobalt); color: #fff; cursor: pointer; }
   .btn:hover { background: var(--cobalt-deep); }
   .durum { padding: 1.3rem 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; margin: 0; color: var(--muted); }
@@ -115,7 +117,10 @@
   <section aria-labelledby="h-h" id="gundem">
     <div class="ust">
       <h2 id="h-h"><span lang="tr">Teknoparklardan</span><span lang="en">From the technoparks</span></h2>
-      <label class="sec" id="secici" hidden><span lang="tr">Teknopark</span><span lang="en">Technopark</span><select id="sec"></select></label>
+      <div class="filtre" id="secici" hidden>
+        <label class="sec"><span lang="tr">Konu</span><span lang="en">Topic</span><select id="konu"></select></label>
+        <label class="sec"><span lang="tr">Teknopark</span><span lang="en">Technopark</span><select id="sec"></select></label>
+      </div>
     </div>
     <p class="durum" id="d-h" role="status"><span lang="tr">Yükleniyor…</span><span lang="en">Loading…</span></p>
     <ul class="haber" id="haberler" hidden></ul>
@@ -160,16 +165,20 @@ function ciz() {
   sec.replaceChildren(new Option(iki("Tümü", "All"), ""), ...adlar.map(a => new Option(a, a)));
   sec.value = adlar.includes(secili) ? secili : "";
   $("#secici").hidden = !adlar.length;
-  const liste = veri.haberler.filter(h => !sec.value || h.ad === sec.value);
+  const konu = $("#konu"), konuSecili = konu.value;
+  konu.replaceChildren(...[["", iki("Tüm haberler", "All news")], ["isbirligi", iki("İş birlikleri", "Partnerships")], ["destek", iki("Destek ve programlar", "Funding and programmes")], ["etkinlik", iki("Etkinlikler", "Events")]].map(k => new Option(k[1], k[0])));
+  konu.value = konuSecili || "";
+  // Tüm haberler son 60 günü gösterir; eski ve tarihsiz iş birlikleri yalnızca kendi filtresinde çıkar
+  const liste = veri.haberler.filter(h => (!sec.value || h.ad === sec.value) && (konu.value ? h.tur === konu.value : h.tarih && gunFarki(h.tarih) >= -60));
   const hl = $("#haberler"); hl.replaceChildren(); hl.hidden = !liste.length;
   liste.slice(0, adet).forEach(h => {
-    const li = el("li"), a = baglanti(h.url), t = el("time", "", tarihYaz(h.tarih));
-    t.dateTime = h.tarih;
+    const li = el("li"), a = baglanti(h.url), t = h.tarih ? el("time", "", tarihYaz(h.tarih)) : el("span", "k t0", iki("Tarihsiz", "Undated"));
+    if (h.tarih) t.dateTime = h.tarih;
     a.append(t, icerik(el("span", "b", h.baslik)), icerik(el("span", "k", h.ad)));
     li.append(a); hl.append(li);
   });
   $("#fazla").hidden = liste.length <= adet;
-  durum("#d-h", liste.length ? null : iki("Son 60 günde duyuru bulunamadı.", "No announcements in the last 60 days."));
+  durum("#d-h", liste.length ? null : iki("Bu seçime uyan duyuru yok.", "No announcements match this selection."));
 }
 function damgaYaz() {
   const m = /^(\d{4}-\d\d-\d\d) (\d\d):(\d\d)$/.exec(veri.guncelleme || ""), e = $("#damga");
@@ -186,7 +195,7 @@ function dilSec(d) {
 let hata = false;
 function hataYaz() { ["#d-c", "#d-h"].forEach(s => durum(s, iki("Liste şu anda yüklenemedi. Lütfen daha sonra yeniden deneyin.", "The list could not be loaded. Please try again later."))); }
 document.querySelectorAll("[data-dil]").forEach(b => b.addEventListener("click", () => dilSec(b.dataset.dil)));
-$("#sec").addEventListener("change", () => { adet = 20; ciz(); });
+["#sec", "#konu"].forEach(s => $(s).addEventListener("change", () => { adet = 20; ciz(); }));
 $("#fazla").addEventListener("click", () => { adet += 20; ciz(); });
 try { if (JSON.parse(localStorage.getItem("lang")) === "en") dilSec("en"); } catch (e) {}
 fetch(TAKIP_API).then(r => r.json()).then(j => { if (!j.ok) throw 0; veri = j; ciz(); }).catch(() => { hata = true; hataYaz(); });
