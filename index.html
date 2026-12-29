@@ -365,10 +365,12 @@
   .hero, .nav { color: var(--ink); }
   .nav { transition: background .25s, color .25s, border-color .25s; }
   .hero, .nav { --soft: #050F22; --ink: #fff; --muted: #DDE7F4; --line: #35557F; --paper: #0C2344; }
-  /* Şafak bulutları: dünyadan açık sayfaya yumuşak geçiş */
-  body { --sis-boy: clamp(12rem, 21vw, 23rem); }
-  .sis { position: absolute; z-index: -1; left: 50%; bottom: -1px; width: max(100%, 60rem); height: var(--sis-boy); transform: translateX(-50%); background: url(gorsel/sis.webp) 0 0 / 100% 100%; pointer-events: none; }
-  .hero-grid { padding-bottom: calc(var(--sis-boy) * .72); min-height: 0; }
+  /* Dünyadan açık sayfaya ince, flu geçiş */
+  .sis { position: absolute; z-index: -1; inset: auto 0 -1px; height: 6rem; pointer-events: none; }
+  .sis::before, .sis::after { content: ""; position: absolute; inset: 0; }
+  .sis::before { top: -1.5rem; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); -webkit-mask: linear-gradient(transparent, #000 55%); mask: linear-gradient(transparent, #000 55%); }
+  .sis::after { background: linear-gradient(rgba(84,116,178,0), rgba(96,128,188,.09) 18%, rgba(122,150,204,.27) 36%, rgba(166,187,224,.55) 55%, rgba(212,223,242,.83) 75%, rgba(238,243,251,.97) 90%, #F5F8FD 98%); }
+  .hero-grid { padding-bottom: 7.5rem; min-height: 0; }
   @media (min-width: 961px) { .hero-grid { padding-top: clamp(7rem, 14vh, 9.5rem); } }
   main { background: linear-gradient(#F5F8FD, #fff 22rem); }
   #hakkimda { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
