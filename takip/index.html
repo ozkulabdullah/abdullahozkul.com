@@ -34,7 +34,7 @@
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 4.25rem; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); }
   a { color: inherit; }
@@ -55,11 +55,18 @@
   /* ---------- Giriş: şafakta ufuk çizgisi ---------- */
   header { --s: max(100vw, 43rem); --tepe: 21.8rem; position: relative; isolation: isolate; overflow: hidden; background: var(--gece); color: #fff; height: calc(var(--tepe) + min(var(--s) * .268 + 1.2rem, 23rem)); }
   .ufuk { position: absolute; z-index: -1; right: 0; width: var(--s); top: calc(var(--tepe) - var(--s) * .1); aspect-ratio: 2400 / 1104; background: url(../gorsel/ufuk.webp) 0 0 / 100% 100%; }
-  .bar { display: flex; align-items: center; gap: 1.5rem; padding-block: 1.1rem; }
+  .menu { position: fixed; inset: 0 0 auto; z-index: 20; background: var(--gece); color: #fff; border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .menu.kaydi { border-bottom-color: #274470; }
+  .menu :focus-visible { outline-color: #fff; }
+  .bar { display: flex; align-items: center; gap: 1.6rem; min-height: 4.25rem; }
+  .bar ul { display: flex; align-items: center; gap: 1.6rem; }
+  .bar ul a { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; font-size: .95rem; font-weight: 600; color: #fff; text-decoration: none; white-space: nowrap; box-shadow: inset 0 0 0 transparent; }
+  .bar ul a:hover { color: var(--mercan); }
+  .bar ul a[aria-current] { box-shadow: inset 0 -2px 0 var(--mercan); }
+  .bar ul .eve a { font-weight: 400; color: #DDE7F4; }
+  header > .wrap { padding-top: 4.25rem; }
   .mark { font-weight: 600; letter-spacing: -0.01em; text-decoration: none; font-size: 1.05rem; margin-right: auto; white-space: nowrap; }
   .mark b { font-weight: 600; }
-  .eve { font-size: .95rem; color: #DDE7F4; text-decoration: none; white-space: nowrap; }
-  .eve:hover { color: #fff; text-decoration: underline; text-underline-offset: .25em; }
   .dil { display: flex; border: 1px solid #35557F; border-radius: 8px; padding: 2px; }
   .dil button { font: 600 .82rem var(--body); color: #DDE7F4; background: none; border: 0; border-radius: 6px; min-height: 2rem; padding: 0 .7rem; cursor: pointer; }
   .dil button[aria-pressed="true"] { background: #fff; color: var(--ink); }
@@ -137,8 +144,13 @@
   footer p { margin: 0 0 .7rem; max-width: 44rem; }
   footer a { color: #fff; text-underline-offset: .2em; }
   @media (max-width: 760px) {
-    header { --tepe: 24.3rem; height: calc(var(--tepe) + 9.5rem); }
-    .bar { gap: 1rem; }
+    html { scroll-padding-top: 6.45rem; }
+    header { --tepe: 26.8rem; height: calc(var(--tepe) + 9.5rem); }
+    header > .wrap { padding-top: 6.7rem; }
+    .bar { gap: 0 1rem; flex-wrap: wrap; min-height: 0; padding-top: .7rem; }
+    .bar ul { order: 3; width: 100%; gap: 0; margin-top: .55rem; border-top: 1px solid #274470; }
+    .bar ul li { flex: 1 1 auto; } .bar ul li + li { border-left: 1px solid #274470; } .bar ul .eve { display: none; }
+    .menu { border-bottom-color: #274470; }
     header::after { content: ""; position: absolute; inset: auto 0 0; height: 7rem; z-index: -1; background: linear-gradient(transparent, rgba(5,15,34,.92) 45%); }
     #cizgi p { max-width: none; width: auto; font-size: .9rem; padding: 0; } #cizgi p::before { display: none; }
     .ay { grid-template-columns: 1fr; gap: .7rem; padding-block: 1.3rem; }
@@ -149,21 +161,27 @@
     .cagri h4 { font-size: 1.06rem; } .cagri p { font-size: .98rem; }
     #haberler { grid-template-columns: 1fr; }
   }
-  @media (max-width: 370px) { .eve { display: none; } }
+  @media (max-width: 430px) { .bar ul a { font-size: .9rem; } }
 </style>
 </head>
 <body>
+<nav class="menu" aria-label="Menü / Menu">
+  <div class="wrap bar">
+    <a class="mark" href="/">Abdullah Özkul</a>
+    <ul>
+      <li><a href="#destekler"><span lang="tr">Hibe ve destekler</span><span lang="en">Grants and support</span></a></li>
+      <li><a href="#gundem"><span lang="tr">Teknopark haberleri</span><span lang="en">Technopark news</span></a></li>
+      <li class="eve"><a href="/"><span lang="tr">Ana sayfa</span><span lang="en">Home</span></a></li>
+    </ul>
+    <div class="dil" role="group" aria-label="Dil / Language">
+      <button type="button" data-dil="tr" aria-pressed="true">TR</button>
+      <button type="button" data-dil="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</nav>
 <header id="ust">
   <div class="ufuk" id="ufuk" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="bar">
-      <a class="mark" href="/">Abdullah <b>Özkul</b></a>
-      <a class="eve" href="/"><span lang="tr">Ana sayfa</span><span lang="en">Home</span></a>
-      <div class="dil" role="group" aria-label="Dil / Language">
-        <button type="button" data-dil="tr" aria-pressed="true">TR</button>
-        <button type="button" data-dil="en" aria-pressed="false">EN</button>
-      </div>
-    </div>
     <h1><span lang="tr">Hibe, destek ve teknopark haberleri</span><span lang="en">Grants, support and technopark news</span></h1>
     <p class="giris" lang="tr">Girişimlerin ve teknoloji şirketlerinin başvurabileceği destekler, son tarihleri ve Türkiye'deki teknoparklardan duyurular.</p>
     <p class="giris" lang="en">Funding that startups and tech companies can apply for, with deadlines, plus news from technoparks across Türkiye. Listings are in Turkish.</p>
@@ -173,7 +191,7 @@
   <div id="cizgi" aria-hidden="true"></div>
 </header>
 <main>
-  <section class="tarihler wrap" aria-labelledby="h-c">
+  <section class="tarihler wrap" aria-labelledby="h-c" id="destekler">
     <div class="ust">
       <h2 id="h-c"><span lang="tr">Son başvuru tarihleri</span><span lang="en">Deadlines</span></h2>
       <div class="suzgec" id="kaynaklar" role="group" aria-label="Kaynak / Source"></div>
@@ -183,7 +201,7 @@
   </section>
   <section class="gundem" aria-labelledby="h-h" id="gundem">
     <div class="wrap">
-      <div class="ust"><h2 id="h-h"><span lang="tr">Teknoparklardan haberler</span><span lang="en">News from the technoparks</span></h2></div>
+      <div class="ust"><h2 id="h-h"><span lang="tr">Teknopark haberleri</span><span lang="en">Technopark news</span></h2></div>
       <div class="arac" id="secici" hidden>
         <div class="suzgec konular" id="konular" role="group" aria-label="Konu / Topic"></div>
         <label class="sec"><span lang="tr">Teknopark</span><span lang="en">Technopark</span><select id="sec"></select></label>
@@ -332,13 +350,25 @@ function dilSec(d) {
   try { localStorage.setItem("lang", JSON.stringify(d)); } catch (e) {}
   if (veri) ciz(); else if (hata) hataYaz();
 }
-let hata = false;
+let hata = false, elle = false;
+["wheel", "touchmove", "keydown"].forEach(t => addEventListener(t, () => { elle = true; }, { passive: true, once: true }));
+function menuIsaret() {
+  document.querySelector(".menu").classList.toggle("kaydi", scrollY > 8);
+  const pay = innerHeight * .4, g = $("#gundem").getBoundingClientRect().top <= pay, c = $("#destekler").getBoundingClientRect().top <= pay;
+  document.querySelectorAll('.menu a[href^="#"]').forEach(a => { (a.hash === (g ? "#gundem" : c ? "#destekler" : "")) ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+}
+addEventListener("scroll", menuIsaret, { passive: true });
 function hataYaz() { ["#d-c", "#d-h"].forEach(s => durum(s, iki("Liste şu anda yüklenemedi. Lütfen daha sonra yeniden deneyin.", "The list could not be loaded. Please try again later."))); }
 document.querySelectorAll("[data-dil]").forEach(b => b.addEventListener("click", () => dilSec(b.dataset.dil)));
 $("#sec").addEventListener("change", () => { adet = 20; haberCiz(); });
 $("#fazla").addEventListener("click", () => { adet += 20; haberCiz(); });
 try { if (JSON.parse(localStorage.getItem("lang")) === "en") dilSec("en"); } catch (e) {}
-fetch(TAKIP_API).then(r => r.json()).then(j => { if (!j.ok) throw 0; veri = j; ciz(); }).catch(() => { hata = true; hataYaz(); });
+fetch(TAKIP_API).then(r => r.json()).then(j => { if (!j.ok) throw 0; veri = j; ciz();
+  // Liste sonradan geldiği için #gundem gibi bağlantıların yerini yeniden bul
+  const hedef = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (hedef && !elle) { hedef.scrollIntoView({ behavior: "instant" }); document.fonts.ready.then(() => { if (!elle) hedef.scrollIntoView({ behavior: "instant" }); }); }
+  menuIsaret();
+}).catch(() => { hata = true; hataYaz(); });
 </script>
 </body>
 </html>

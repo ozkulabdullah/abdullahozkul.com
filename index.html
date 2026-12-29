@@ -206,8 +206,15 @@
     .s { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 760px) {
-    .nav .bar { gap: .9rem; }
+    /* Telefonda menü ikinci satıra iner: iki ana bağlantı yan yana */
+    html { scroll-padding-top: 7.5rem; }
+    .nav .bar { gap: 0 .9rem; flex-wrap: wrap; min-height: 0; padding-top: .7rem; }
+    .nav ul { order: 3; width: 100%; gap: 0; margin-top: .55rem; border-top: 1px solid var(--line); }
     .nav ul li:not(.li-cagri) { display: none; }
+    .nav ul .li-cagri { flex: 1 1 auto; }
+    .nav ul .li-cagri + .li-cagri { border-left: 1px solid var(--line); }
+    .nav ul a.nav-cagri { display: flex; justify-content: center; min-height: 2.75rem; padding: 0 .4rem; }
+    .hero-grid { padding-top: 8.6rem; }
   }
   @media (max-width: 640px) {
     .satirlar li { grid-template-columns: minmax(0, 1fr); }
@@ -219,8 +226,9 @@
     html[lang="en"] .pano-liste .aciklama { display: none !important; }
     .games { padding: .8rem; }
   }
-  @media (max-width: 430px) { .nav .mark, .nav ul a.nav-cagri { font-size: .9rem; } .nav-cagri b { display: none; } }
-  @media (max-width: 370px) { .nav .mark { display: none; } .nav ul { margin-right: auto; } }
+  @media (max-width: 430px) { .nav ul a.nav-cagri { font-size: .9rem; } }
+  @media (max-width: 350px) { .nav-cagri b { display: none; } }
+  @media (min-width: 761px) and (max-width: 960px) { .nav ul { gap: 1.1rem; } .nav .bar { gap: 1rem; } .nav ul li:not(.li-cagri) { display: none; } }
 
   /* ---------- Oyun bileşenleri ---------- */
   .tabs { display: inline-flex; gap: 4px; padding: 4px; background: rgba(255,255,255,.07); border-radius: 8px; }
@@ -388,6 +396,7 @@
     <a class="mark" href="#top">Abdullah Özkul</a>
     <ul>
       <li class="li-cagri"><a class="nav-cagri" href="takip/"><span lang="tr">Hibe ve destekler</span><span lang="en">Grants and support</span><b id="nav-sayi" hidden></b></a></li>
+      <li class="li-cagri"><a class="nav-cagri" href="takip/#gundem"><span lang="tr">Teknopark haberleri</span><span lang="en">Technopark news</span></a></li>
       <li><a href="#hakkimda"><span lang="tr">Hakkımda</span><span lang="en">About</span></a></li>
       <li><a href="#alanlar"><span lang="tr">Çalışma alanları</span><span lang="en">Work</span></a></li>
       <li id="nav-contact"><a href="#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a></li>
