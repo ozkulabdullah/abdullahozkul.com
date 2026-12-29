@@ -158,6 +158,18 @@
   .satirlar h3, .satirlar b { margin: 0; font-size: 1.02rem; font-weight: 600; }
   .satirlar p, .satirlar li > span { margin: 0; color: var(--muted); }
   .contact-list { list-style: none; margin: 1.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .alan-bant { background: var(--soft); border-block: 1px solid var(--line); }
+  .alan-giris { margin: .6rem 0 0; color: var(--muted); max-width: 24rem; }
+  .alanlar { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.8rem 3rem; }
+  .alanlar > li { display: flex; flex-direction: column; align-items: flex-start; border-top: 2px solid var(--accent); padding-top: 1.2rem; }
+  .alanlar svg { width: 1.75rem; height: 1.75rem; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: .8rem; }
+  .alanlar h3 { margin: 0 0 .4rem; font-size: 1.2rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+  .alanlar p { margin: 0 0 1rem; color: #435066; line-height: 1.55; }
+  .kapsam { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .kapsam li { font-size: .88rem; line-height: 1.4; padding: .22rem .6rem; background: #fff; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); }
+  .alanlar a { margin-top: 1rem; font-weight: 600; font-size: .97rem; color: var(--accent); text-underline-offset: .25em; }
+  .alanlar a:hover { color: var(--accent-dark); }
+  @media (max-width: 640px) { .alanlar { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; } }
   .contact-list a { display: inline-block; text-decoration: none; font-weight: 600; padding: .75rem 1.2rem; border-radius: 8px; border: 1px solid var(--line); }
   .contact-list a.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
 
@@ -433,18 +445,40 @@
     </div>
   </section>
 
-  <section class="s wrap" id="alanlar" aria-labelledby="h-areas">
-    <h2 id="h-areas"><span lang="tr">Çalışma alanları</span><span lang="en">What I work on</span></h2>
-    <ul class="satirlar">
-      <li><h3><span lang="tr">Girişim hızlandırma</span><span lang="en">Startup acceleration</span></h3>
-        <p lang="tr">Kuluçka merkezi operasyonları ve hızlandırma programlarının koordinasyonu.</p><p lang="en">Incubation operations and accelerator program coordination.</p></li>
-      <li><h3><span lang="tr">Hibe ve proje başvuruları</span><span lang="en">Grants and funding</span></h3>
-        <p lang="tr">İSTKA başta olmak üzere kamu destekli programlara proje hazırlığı.</p><p lang="en">Project preparation for public programs, including İSTKA.</p></li>
-      <li><h3><span lang="tr">Süreç otomasyonu</span><span lang="en">Process automation</span></h3>
-        <p>Power Automate, Google Apps Script, Python.</p></li>
-      <li><h3><span lang="tr">Video ve dijital içerik</span><span lang="en">Video and content</span></h3>
-        <p lang="tr">YouTube için uçtan uca prodüksiyon ve drone çekimleri.</p><p lang="en">End-to-end YouTube production and drone footage.</p></li>
-    </ul>
+  <section class="alan-bant" id="alanlar" aria-labelledby="h-areas">
+    <div class="s wrap">
+      <div>
+        <h2 id="h-areas"><span lang="tr">Çalışma alanlarım</span><span lang="en">What I work on</span></h2>
+        <p class="alan-giris" lang="tr">Girişimlerin, projelerin ve ekiplerin işini ilerleten dört alana odaklanıyorum.</p><p class="alan-giris" lang="en">Four areas that move ventures, projects and teams forward.</p>
+      </div>
+      <ul class="alanlar">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 13c0-4-3-6.500-8-6.500C4 11 7 13 12 13z"/><path d="M12 10.500C12 6 15 4 20 4c0 4.500-3 6.500-8 6.500z"/><path d="M8 21h8"/></svg>
+          <h3><span lang="tr">Girişim ve kuluçka programları</span><span lang="en">Startup and incubation programmes</span></h3>
+          <p lang="tr">1773 İTÜ Teknopark'ta kuluçka merkezi operasyonlarını yürütüyor, girişim hızlandırma programlarını koordine ediyorum.</p><p lang="en">I run incubation centre operations and coordinate startup acceleration programmes at 1773 İTÜ Teknopark.</p>
+          <ul class="kapsam"><li><span lang="tr">Kuluçka operasyonları</span><span lang="en">Incubation operations</span></li><li><span lang="tr">Hızlandırma programları</span><span lang="en">Accelerator programmes</span></li><li><span lang="tr">İş geliştirme</span><span lang="en">Business development</span></li></ul>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="m9 14 2.200 2.200L15.500 12"/></svg>
+          <h3><span lang="tr">Hibe ve proje geliştirme</span><span lang="en">Grants and project development</span></h3>
+          <p lang="tr">Proje fikirlerini, İSTKA başta olmak üzere kamu destekleri için başvuruya hazır hâle getiriyorum. Açık çağrıları düzenli olarak izliyorum.</p><p lang="en">I turn project ideas into applications for public funding, İSTKA in particular, and keep a regular watch on open calls.</p>
+          <ul class="kapsam"><li><span lang="tr">Proje hazırlığı</span><span lang="en">Project preparation</span></li><li><span lang="tr">İSTKA başvuruları</span><span lang="en">İSTKA applications</span></li><li><span lang="tr">Çağrı takibi</span><span lang="en">Call tracking</span></li></ul>
+          <a href="takip/"><span lang="tr">Başvurusu açık destekleri gör</span><span lang="en">See open grants</span></a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11A8 8 0 0 0 5.500 7L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.500 4l1.500-2"/><path d="M20 20v-5h-5"/></svg>
+          <h3><span lang="tr">Süreç otomasyonu</span><span lang="en">Process automation</span></h3>
+          <p lang="tr">Elle yapılan, tekrar eden işleri belirleyip kendi kendine çalışan sistemlere dönüştürüyorum. Bu sitedeki destek listesi de her sabah böyle güncelleniyor.</p><p lang="en">I find repetitive manual work and turn it into systems that run on their own. The grants list on this site is updated that way every morning.</p>
+          <ul class="kapsam"><li>Power Automate</li><li>Google Apps Script</li><li>Python</li><li>Excel</li></ul>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12.500" height="12" rx="2"/><path d="m15.500 10.500 5.500-3v9l-5.500-3z"/></svg>
+          <h3><span lang="tr">İletişim ve dijital içerik</span><span lang="en">Communications and digital content</span></h3>
+          <p lang="tr">Dijital iletişim ve etkinlik çalışmaları yürütüyor, videoları çekimden kurguya ve yayına kadar kendim hazırlıyorum.</p><p lang="en">I work on digital communications and events, and produce videos myself from filming to editing and publishing.</p>
+          <ul class="kapsam"><li><span lang="tr">Video prodüksiyon</span><span lang="en">Video production</span></li><li><span lang="tr">Drone çekimi</span><span lang="en">Drone footage</span></li><li><span lang="tr">Etkinlik organizasyonu</span><span lang="en">Event organisation</span></li></ul>
+        </li>
+      </ul>
+    </div>
   </section>
 
   <section class="s wrap" id="iletisim" aria-labelledby="h-contact">
