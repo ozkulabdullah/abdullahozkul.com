@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Hibe ve destekler: son tarihler, teknopark haberleri">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050F22">
-<link rel="preload" as="image" href="../gorsel/ufuk.webp">
+<link rel="preload" as="image" href="../gorsel/ufuk.webp?v=2">
 <link rel="canonical" href="https://abdullahozkul.com/takip/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23102038'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='27' fill='%23FFFFFF' text-anchor='middle'%3EAÖ%3C/text%3E%3C/svg%3E">
 <style>
@@ -53,10 +53,13 @@
   .diger { --r: #44546C; --a: #E6EBF2; --i: #DCE6F5; }
 
   /* ---------- Giriş: şafakta ufuk çizgisi ---------- */
-  header { --s: max(100vw, 43rem); --tepe: 21.8rem; position: relative; isolation: isolate; overflow: hidden; background: var(--gece); color: #fff; height: calc(var(--tepe) + min(var(--s) * .268 + 1.2rem, 23rem)); }
-  .ufuk { position: absolute; z-index: -1; right: 0; width: var(--s); top: calc(var(--tepe) - var(--s) * .1); aspect-ratio: 2400 / 1104; background: url(../gorsel/ufuk.webp) 0 0 / 100% 100%; }
-  .menu { position: fixed; inset: 0 0 auto; z-index: 20; background: var(--gece); color: #fff; border-bottom: 1px solid transparent; transition: border-color .2s; }
-  .menu.kaydi { border-bottom-color: #274470; }
+  body { --sis-boy: clamp(12rem, 21vw, 23rem); }
+  header { --s: max(100vw, 43rem); --tepe: 21.8rem; position: relative; isolation: isolate; overflow: hidden; background: var(--gece); color: #fff; height: calc(var(--tepe) + min(var(--s) * .2, 30rem) + var(--sis-boy) * .8); }
+  .ufuk { position: absolute; z-index: -1; right: 0; width: var(--s); top: calc(var(--tepe) - var(--s) * .1); aspect-ratio: 2400 / 1104; background: url(../gorsel/ufuk.webp?v=2) 0 0 / 100% 100%; }
+  /* Şafak bulutları: koyu görselden açık sayfaya (ve ters çevrilince sayfadan geceye) yumuşak geçiş */
+  .sis { position: absolute; z-index: -1; left: 50%; bottom: -1px; width: max(100%, 60rem); height: var(--sis-boy); transform: translateX(-50%); background: url(../gorsel/sis.webp) 0 0 / 100% 100%; pointer-events: none; }
+  .menu { position: fixed; inset: 0 0 auto; z-index: 20; background: transparent; color: #fff; transition: background .3s; }
+  .menu.kaydi { background: rgba(5,15,34,.93); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
   .menu :focus-visible { outline-color: #fff; }
   .bar { display: flex; align-items: center; gap: 1.6rem; min-height: 4.25rem; }
   .bar ul { display: flex; align-items: center; gap: 1.6rem; }
@@ -87,7 +90,7 @@
   #cizgi p b { display: block; font-weight: 600; font-size: 1.02rem; color: var(--i); }
 
   /* ---------- Son başvuru tarihleri ---------- */
-  .tarihler { padding-block: clamp(2.5rem, 5vw, 4rem); }
+  .tarihler { position: relative; z-index: 1; margin-top: calc(var(--sis-boy) * -.17); padding-block: 0 1.5rem; scroll-margin-top: 2rem; }
   .ust { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.6rem; }
   .suzgec { display: flex; flex-wrap: wrap; gap: .45rem; }
   .suzgec button { display: inline-flex; align-items: center; gap: .5rem; font: 500 .95rem var(--body); color: var(--ink); background: #fff; border: 1px solid #BFCBDC; border-radius: 999px; min-height: 2.5rem; padding: 0 1rem; cursor: pointer; }
@@ -103,13 +106,13 @@
   .ay > h3 small { display: block; font-weight: 400; font-size: .9rem; color: var(--muted); letter-spacing: 0; }
   .ay li + li { margin-top: .6rem; }
   .ay li { scroll-margin-top: 1rem; }
-  .cagri { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; text-decoration: none; transition: border-color .15s; }
-  .cagri:hover { border-color: var(--r); }
+  .cagri { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; text-decoration: none; box-shadow: 0 14px 30px -22px rgba(20,52,104,.45); transition: border-color .2s, box-shadow .2s; }
+  .cagri:hover { border-color: var(--r); box-shadow: 0 18px 34px -20px rgba(20,52,104,.6); }
   .cagri:hover h4 { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1.5px; }
-  .gun { display: flex; flex-direction: column; justify-content: center; padding: .9rem .5rem; text-align: center; background: var(--a); color: var(--r); font-variant-numeric: tabular-nums; }
+  .gun { display: flex; flex-direction: column; justify-content: center; padding: .9rem .5rem; text-align: center; background: linear-gradient(90deg, var(--a), #fff); color: var(--r); font-variant-numeric: tabular-nums; }
   .gun strong { font-weight: 600; font-size: 2.2rem; line-height: 1; letter-spacing: -0.04em; }
   .gun span { font-size: .85rem; margin-top: .2rem; }
-  .yakin .gun { background: var(--mercan); color: #3A0F05; }
+  .yakin .gun { background: linear-gradient(90deg, #FFC9BA, #fff); color: var(--kor); }
   .cagri > div:last-child { padding: 1rem 1.3rem 1.05rem; }
   .cagri h4 { font-weight: 600; font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.012em; margin: 0 0 .2rem; }
   .cagri p { margin: 0 0 .45rem; line-height: 1.5; max-width: 46rem; }
@@ -117,7 +120,8 @@
   .alt b { font-weight: 600; color: var(--r); }
 
   /* ---------- Teknoparklardan ---------- */
-  .gundem { background: var(--deniz); color: #fff; padding-block: clamp(2.8rem, 6vw, 4.5rem); }
+  .gundem { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(var(--deniz) calc(100% - 18rem), var(--gece)); color: #fff; padding-block: calc(var(--sis-boy) * .86) clamp(2.8rem, 6vw, 4.5rem); scroll-margin-top: calc(var(--sis-boy) * -.72); }
+  .gundem .sis { top: -1px; bottom: auto; transform: translateX(-50%) scaleY(-1); }
   .gundem :focus-visible { outline-color: var(--mercan); }
   .isbirligi { --t: #FF9A80; } .destek { --t: #FFD27A; } .etkinlik { --t: #6FE0CF; } .haber { --t: #8FB8FF; }
   .konular button { color: #fff; background: transparent; border-color: #44618A; }
@@ -145,13 +149,11 @@
   footer a { color: #fff; text-underline-offset: .2em; }
   @media (max-width: 760px) {
     html { scroll-padding-top: 6.45rem; }
-    header { --tepe: 26.8rem; height: calc(var(--tepe) + 9.5rem); }
+    header { --tepe: 26.6rem; }
     header > .wrap { padding-top: 6.7rem; }
     .bar { gap: 0 1rem; flex-wrap: wrap; min-height: 0; padding-top: .7rem; }
-    .bar ul { order: 3; width: 100%; gap: 0; margin-top: .55rem; border-top: 1px solid #274470; }
-    .bar ul li { flex: 1 1 auto; } .bar ul li + li { border-left: 1px solid #274470; } .bar ul .eve { display: none; }
-    .menu { border-bottom-color: #274470; }
-    header::after { content: ""; position: absolute; inset: auto 0 0; height: 7rem; z-index: -1; background: linear-gradient(transparent, rgba(5,15,34,.92) 45%); }
+    .bar ul { order: 3; width: 100%; gap: 0; margin-top: .55rem; border-top: 1px solid rgba(143,184,255,.2); }
+    .bar ul li { flex: 1 1 auto; } .bar ul li + li { border-left: 1px solid rgba(143,184,255,.2); } .bar ul .eve { display: none; }
     #cizgi p { max-width: none; width: auto; font-size: .9rem; padding: 0; } #cizgi p::before { display: none; }
     .ay { grid-template-columns: 1fr; gap: .7rem; padding-block: 1.3rem; }
     .ay > h3 { margin: 0; } .ay > h3 small { display: inline; margin-left: .4rem; }
@@ -181,6 +183,7 @@
 </nav>
 <header id="ust">
   <div class="ufuk" id="ufuk" aria-hidden="true"></div>
+  <div class="sis" aria-hidden="true"></div>
   <div class="wrap">
     <h1><span lang="tr">Hibe, destek ve teknopark haberleri</span><span lang="en">Grants, support and technopark news</span></h1>
     <p class="giris" lang="tr">Girişimlerin ve teknoloji şirketlerinin başvurabileceği destekler, son tarihleri ve Türkiye'deki teknoparklardan duyurular.</p>
@@ -200,6 +203,7 @@
     <div id="cagrilar" hidden></div>
   </section>
   <section class="gundem" aria-labelledby="h-h" id="gundem">
+    <div class="sis" aria-hidden="true"></div>
     <div class="wrap">
       <div class="ust"><h2 id="h-h"><span lang="tr">Teknopark haberleri</span><span lang="en">Technopark news</span></h2></div>
       <div class="arac" id="secici" hidden>
@@ -299,7 +303,7 @@ function ufukCiz() {
     secili = i; const c = ufuktakiler[i], px = x(c.kalan);
     kap.querySelectorAll("a").forEach((a, n) => a.classList.toggle("on", n === i));
     yazi.className = "icerik " + c.g; yazi.replaceChildren(el("b", "", c.kalan === 0 ? iki("Bugün son gün", "Last day today") : c.kalan + iki(" gün kaldı", c.kalan === 1 ? " day left" : " days left")), c.baslik);
-    if (dar) { yazi.style.cssText = "left:" + (w.left - h.left) + "px;right:" + (w.left - h.left) + "px;bottom:1.1rem"; return; }
+    if (dar) { yazi.style.cssText = "left:" + (w.left - h.left) + "px;right:" + (w.left - h.left) + "px;bottom:" + (h.height - y(h.width * .62) + 24) + "px"; return; }
     // Yazı, ufuk eğrisinin genişliği boyunca en yüksek yerinin üstünde durur; ince çizgi noktaya bağlar
     const sag = px > h.width * .62;
     yazi.style.cssText = sag ? "right:" + (h.width - px) + "px;text-align:right" : "left:" + px + "px";
